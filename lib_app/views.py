@@ -38,15 +38,16 @@ def editbook(request,bid):
     return render(request, 'updatebook.html',context={'s':s})
 def updatebook(request):
     if request.method=="POST":
-        # bid=request.POST.get('bid')
+        bid=request.POST.get('bid')
         name=request.POST.get('name')
         author=request.POST.get('author')
         genre=request.POST.get('genre')
         price=request.POST.get('price')
-        copies=request.POST.get('copies') 
-        Library.objects.update(name=name,author=author,genre=genre,price=price,copies=copies)
-    return render(request,'addbook.html',context={'msg':'Book Edited!'})
-    # return render(request,'updatebook.html',context={'up':up})
+        copies=request.POST.get('copies')                
+        Library.objects.filter(bid=bid).update(bid=bid,
+                  name=name,author=author,genre=genre,price=price,copies=copies)
+        return render(request,'updatebook.html',context={'msg':'Book information updated!'})
+    return render(request,'updatebook.html')
 def deletebook(request,bid):
     if bid!=0:
         Library.objects.get(bid=bid).delete()

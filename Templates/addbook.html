@@ -9,57 +9,69 @@
     <title>Add Book</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background-image: url("https://res.cloudinary.com/jerrick/image/upload/v1736510767/67810d2f66c97e001d7e8515.jpg");
+
+        }
+
+        form {
+            background-image: linear-gradient(rgba(51, 3, 3, 0.9), rgba(26, 22, 22, 0.9));
+            height: 400px;
+            align-items: center;
+
+        }
+    </style>
 </head>
 
-<body align="center" class="bg-primary-subtle">
-    <div class="card w-100 container d-flex flex-column justify-content-between mt-5">
-        <h1 class="text-center">Add Book</h1>
-        <h1 class=" text-primary fs-3 text-center">{{msg}}</h1>
-        <form class="form-control bg-body-secondary cardp-2 w-75 d-flex flex-row justify-content-around border border-0"
-            action="/addbook/" method="post" style="margin-left:150px; margin-bottom:20px;">
-            {%csrf_token%}
-            <div class="d-flex flex-column justify-content-evenly">
-                <!-- <label for="bid" class="form-label">Book ID</label>
-                <input type="number" name="bid" class="form-control" required> -->
-                <label for="name" class="form-label">Name</label>
-                <input type="text" name="name" class="form-control" required>
-                <label for="author" class="form-label">Author</label>
-                <input type="text" name="author" class="form-control" required>
-            </div>
-            <div>
-                <label for="genre" class="form-label">Genre</label>
-                <select required class="form-select" name="genre">
-                    <option value="">Select Option</option>
-                    <option value="Drama">Drama</option>
-                    <option value="Thriller">Thriller</option>
-                    <option value="Fiction">Fiction</option>
-                    <option value="Fantasy">Fantasy</option>
-                    <option value="History">History</option>
-                    <option value="Academic">Academic</option>
-                    <option value="Auto/Biography">Auto/Biography</option>
-                    <option value="Horror">Horror</option>
-                    <option value="Science">Science</option>
-                    <option value="Self-help-books">SHB</option>
-                </select>
-            </div>
+<body class="bg-primary-subtle">
+    <!-- <div class="card w-100 container  mt-5 text-white"> -->
+    <h1 class="text-center text-white rounded rounded-1 p-2" style="background-image: linear-gradient(rgba(90, 86, 86, 0.9), rgba(57, 55, 55, 0.9));">Add Book</h1>
+    <h1 class=" text-warning fs-3 text-center">{{msg}}</h1>
+    <form class="form-control card container text-white p-2 w-50 border border-0" action="/addbook/" method="post">
+        {%csrf_token%}
+        <div class="d-flex flex-column justify-content-evenly w-25">
+            <label for="bid" class="form-label">Book ID</label>
+                <input type="number" name="bid" class="form-control" required>
+            <label for="name" class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" required>
+            <label for="author" class="form-label">Author</label>
+            <input type="text" name="author" class="form-control" required>
+        </div>
+        <div class="w-25">
+            <label for="genre" class="form-label">Genre</label>
+            <select required class="form-select" name="genre">
+                <option value="">Select Option</option>
+                <option value="Drama">Drama</option>
+                <option value="Thriller">Thriller</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="History">History</option>
+                <option value="Academic">Academic</option>
+                <option value="Auto/Biography">Auto/Biography</option>
+                <option value="Horror">Horror</option>
+                <option value="Science">Science</option>
+                <option value="Self-help-books">SHB</option>
+            </select>
+        </div>
 
-            <div class="d-flex flex-column justify-content-evenly">
+        <div class="d-flex flex-column justify-content-evenly w-25">
 
-                <label for="price" class="form-label">Price</label>
-                <input type="number" name="price" class="form-control" required>
-                <label for="copies" class="form-label">Copies</label>
-                <input type="number" name="copies" class="form-control" required>
-            </div>
-    </div>
-    <div class="w-25" style="margin-left:700px;">
-        <button type="submit" class="btn btn-primary my-3">Add Book</button>
-    </div>
+            <label for="price" class="form-label">Price</label>
+            <input type="number" name="price" class="form-control" required>
+            <label for="copies" class="form-label">Copies</label>
+            <input type="number" name="copies" class="form-control" required>
+        </div>
+        <!-- </div> -->
+        <div class="w-25" style="margin-left:100px;">
+            <button type="submit" class="btn btn-outline-warning my-3">Add Book</button>
+        </div>
 
     </form>
 
     <div>
         <a href="/dashboard"><button class="bi bi-arrow-90 deg-lef btn btn-warning mt-3 "
-                style="margin-left:600px;">Back
+                style="margin-left:640px;">Back
                 To Dashboard</button></a>
     </div>
 </body>

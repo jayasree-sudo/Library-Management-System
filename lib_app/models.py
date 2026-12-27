@@ -1,7 +1,7 @@
 from django.db import models
 # Create your models here.
 class Library(models.Model):
-    bid=models.AutoField(primary_key=True) 
+    bid=models.IntegerField(primary_key=True) 
     name=models.CharField(max_length=50)
     author=models.CharField(max_length=30)
     genre=models.CharField(max_length=20)
